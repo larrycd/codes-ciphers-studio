@@ -2,8 +2,8 @@
 
 **by Larry Dalton**
 
-The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography), 148 of them, each
-working and most with a model you can watch, arranged in 17 sections. They span three thousand years: the Spartan
+The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography), 200 of them, each
+working and most with a model you can watch, arranged in 20 sections. They span three thousand years: the Spartan
 scytale, Caesar and the Kama Sutra; the Renaissance ciphers of Alberti, della Porta and Vigenère; the Civil War disks and
 Jefferson's wheel; Enigma, Lorenz, PURPLE and SIGABA; the spy ciphers of the Cold War; and the stream ciphers in your
 phone, Wi-Fi and travel card; and now bar ciphers, real barcodes and QR codes your phone can scan. Everything runs on your own Windows computer at `http://localhost:8771/`; nothing you
@@ -38,6 +38,29 @@ type leaves the machine.
 - **Alphabet wheels**: Braille, runes, Elvish (Tolkien's Tengwar), Pharaoh's hieroglyphs, Ogham and Theban
 - **Heath's deciphering dice**: Royal V. Heath's 1927 lightning-addition trick, with dice you can roll
 - **ADFGVX / ADFGX** (German Army, 1918) and the **Hill cipher** (1929) join sections 5 and 6
+
+## New in 1.6: the final release - everything else
+
+| | |
+|---|---|
+| ![The Bombe](docs/images/bombe-out.png) | ![Elliptic curve](docs/images/ecdh.png) |
+| ![Navajo code talkers](docs/images/navajo.png) | ![Musical cryptograms](docs/images/musical.png) |
+
+- **Modern cryptography**: post-quantum **ML-KEM (Kyber, FIPS 203)** at all three sizes, checked byte for byte against kyber-py;
+  **SHA-3/SHAKE**, **HMAC**, **PBKDF2**, **bcrypt**, **Blowfish**, **IDEA**, **Triple DES**, authenticator codes (**TOTP**) with a
+  live countdown, **elliptic-curve Diffie-Hellman (P-256)**, **Shamir secret sharing**, the **Merkle-Hellman knapsack** and a
+  **zero-knowledge proof** - each reproducing its published test vectors
+- **Codebreaking machines**: the **Bombe** finds an Enigma setting from a crib, and **Colossus** sets Lorenz's chi wheels by counting
+- **More cipher machines**: **Enigma G, Railway and Swiss K** (published wirings), the **Enigma Uhr**, **NEMA**, **KL-7**, the
+  **Siemens T52**, **Fialka**, **Kryha**, **Hagelin C-36 and CX-52**, **M-138-A** strips and the **Wheatstone cryptograph**
+  (where the real wiring or pins are secret, the studio says so and uses labelled example settings)
+- **History and fiction**: the **Navajo code talkers'** alphabet (1945 dictionary), the **Culper Ring**, **Lewis Carroll's**
+  Alphabet Cipher, **musical cryptograms** (BACH, DSCH) you can hear, the **Rosicrucian** cipher, **Trithemius' Ave Maria**, Verne's
+  **Saknussemm** cryptogram and **La Jangada**; Famous-page notes on the Somerton Man, Choctaw code talkers, Benedict Arnold,
+  Pepys, telegraph codes, hobo signs and more
+- **Numbers and data codes**: spelling alphabets, Q codes, DTMF tones, heliograph, Braille, Hamming, Gray code, Manchester,
+  Base32/58/85, Luhn, ISBN, Australian TFN and ABN checks, Soundex, and Maya, Babylonian, Egyptian and Roman numerals drawn
+- **More steganography**: messages hidden in a **sound file**, in **whitespace**, in **acrostics**, in **mimic text**, and on a **microdot**
 
 ## New in 1.5: the ACA cipher types and the King James Bible
 
