@@ -34,7 +34,7 @@ const { chromium } = require('playwright');
       const back = await p.textContent('#out'), note2 = await p.innerHTML('#msg');
       checks++;
       let want = norm(sample), got = norm(back);
-      const ok = got === want || got.startsWith(want) || got === want.replace(/[0-9]/g, '') || got.replace(/X/g, '') === want.replace(/X/g, '') ||
+      const ok = got === want || got.startsWith(want) || (/^(keyphrase|tridigital)$/.test(id) && new RegExp('^' + String(back).toUpperCase().replace(/[^A-Z\[\]]/g, '') + '$').test(want.replace(/[0-9]/g, ''))) || got === want.replace(/[0-9]/g, '') || got.replace(/X/g, '') === want.replace(/X/g, '') ||
         (id === 'alberti' && got === norm(sample).replace(/J/g, 'I').replace(/U/g, 'V').replace(/W/g, 'VV').replace(/H/g, '').replace(/K/g, 'C').replace(/Y/g, 'I')) ||
         (id === 'cooke' && got === norm(sample).replace(/[CJQUXZ]/g, c => ({ C: 'K', J: 'G', Q: 'K', U: 'V', X: 'S', Z: 'S' })[c])) ||
         (id === 'nomenclator' && got.replace(/U/g, 'V') === want.replace(/U/g, 'V').replace(/J/g, 'I')) ||

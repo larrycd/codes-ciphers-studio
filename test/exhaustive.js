@@ -49,7 +49,15 @@ function expected(d, m, k) {
   if (/^(checkerboard|vic)$/.test(d.id)) e = norm(m);
   if (d.id === 'ogham') e = letters(m).replace(/[JKVWXY]/g, c => ({ J: 'I', K: 'C', V: 'F', W: 'U', X: 'CS', Y: 'I' })[c]);
   if (d.id === 'theban') e = letters(m).replace(/[JUW]/g, c => ({ J: 'I', U: 'V', W: 'VV' })[c]);
-  if (/^(runes|tengwar|pharaoh|csa|jefferson|mexican|hill|chaocipher|solitaire)$/.test(d.id)) e = letters(m);
+  if (/^(runes|tengwar|pharaoh|csa|jefferson|mexican|hill|chaocipher|solitaire|sigils|goldbug|dancingmen)$/.test(d.id)) e = letters(m);
+  if (d.id === 'typex') e = letters(m.replace(/ /g, 'X'));
+  if (/^kjv(word|letter|key)$/.test(d.id)) e = letters(m);
+  if (d.id === 'kjvplan') e = letters(m).replace(/X/g, 'KS');
+  if (/^(keyphrase|numberedkey|grandpre|bazeries|cadenus|redefence|swagman|nihilisttrans|seqtrans|cmbifid|digrafid|compressocrat|seriatedplayfair|phillips|phillipsrc|portax|slidefair|trisquare|interrupted|gromark|periodicgromark|nicodemus|tridigital)$/.test(d.id)) e = letters(m);
+  if (/^(bazeries|cmbifid|seriatedplayfair|phillips|phillipsrc|trisquare)$/.test(d.id)) e = e.replace(/J/g, 'I');
+  if (d.id === 'monomedinome') e = letters(m).replace(/J/g, 'I').replace(/Z/g, 'S');
+  if (d.id === 'ragbaby') e = norm(m).replace(/J/g, 'I').replace(/X/g, 'W');
+  if (d.id === 'code39' && k.mode !== 'full') e = norm(m);
   return e;
 }
 function compare(d, e, got, k) {
@@ -61,6 +69,11 @@ function compare(d, e, got, k) {
   if (/^(hill|solitaire)$/.test(d.id)) return g.startsWith(e) && /^X*$/.test(g.slice(e.length));
   if (d.id === 'jefferson' && !(+k.row) && (e.length < 25 || e === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')) return true; // too short to pick out the readable row by its English; the long messages check this
   if (d.id === 'bacon') return [e, e.replace(/[0-9+]/g, '')].some(x => g.replace(/A+$/, '') === x.replace(/A+$/, ''));
+  if (d.id === 'ean13') return g.startsWith(e) && g.length === 13;
+  if (/^kjv(word|letter)$/.test(d.id)) return g.replace(/KS/g, 'X') === e.replace(/KS/g, 'X');
+  if (['swagman', 'nihilisttrans', 'digrafid', 'portax', 'slidefair', 'trisquare', 'cadenus'].includes(d.id)) return g.startsWith(e) && /^X*$/.test(g.slice(e.length));
+  if (d.id === 'seriatedplayfair') return g.replace(/[XQ]/g, '') === e.replace(/[XQ]/g, '');
+  if (['keyphrase', 'tridigital'].includes(d.id)) return new RegExp('^' + String(got).toUpperCase().replace(/[^A-Z\[\]]/g, '') + '$').test(e);
   const digitsDropped = e.replace(/[0-9+]/g, '');
   return g === e || g === digitsDropped || g === e.replace(/\+/g, '');
 }
@@ -70,13 +83,14 @@ function compare(d, e, got, k) {
     if (/^(pigpen|imagestego|hash|heath|dh)$/.test(d.id)) continue;
     let vs = variants(d).concat(extra[d.id] || []);
     if (d.id === 'rsa') { const kp = CC.rsaGenerate(512); vs = [{ n: kp.n.toString(), e: '65537', d: kp.d.toString() }]; }
-    for (const k0 of vs) for (const m of MSGS) for (const n of [0, 3, 4, 5]) {
+    const SPECIAL = { ean13: ['400638133393', '930000000001', '9780143007234'], auspost: ['39549554', '54516251 12345', '12345678 Larry'] };
+    for (const k0 of vs) for (const m of (SPECIAL[d.id] || MSGS)) for (const n of [0, 3, 4, 5]) {
       const k = Object.assign({}, k0);
       if (d.id === 'otp') k.key = CC.randLetters(80);
       runs++;
       let c, shown, p;
       try { c = await d.enc(m, k); }
-      catch (e) { if (/needs at least|runs out|too long|shorter than|The key is|cannot be undone|hexadecimal|Switch setting|rotor numbers|needs at least 20|top row|date needs|keygroup is|plugboard alphabet|must be whole|lower rows|column numbers|letters\.|digits\.|key is a number|list all 26 letters|block counter is a whole number/.test(e.message)) { refused++; pass++; refusedBy[d.id] = (refusedBy[d.id] || 0) + 1; if (!/runs out|too long|shorter than|needs at least \d/.test(e.message) && JSON.stringify(k) === JSON.stringify(Object.fromEntries(d.keys.map(x => [x.id, x.def])))) (fails[d.id] = fails[d.id] || []).push('default key refused: ' + e.message); continue; } (fails[d.id] = fails[d.id] || []).push('enc threw ' + e.message + ' ' + JSON.stringify(k) + ' ' + m); continue; }
+      catch (e) { if (/needs at least|runs out|too long|shorter than|The key is|cannot be undone|hexadecimal|Switch setting|rotor numbers|needs at least 20|top row|date needs|keygroup is|plugboard alphabet|must be whole|lower rows|column numbers|letters\.|digits\.|key is a number|list all 26 letters|block counter is a whole number|Standard Code 39 has only|holds only the DPID|has room for|Table N holds|Table C holds|too long for version|builds QR versions|Reversed needs five|five different rotors|setting needs five|needs a 10-letter|needs a 9-letter|Give a keyword|Interruptions:|needs a keyword of at least|needs at least 8 different|needs 6 to 10 words|8 column digits|coordinates are each|primer is five|key square has n rows|Each column of the key square|Give an indicator|from 1 to 999|rails. reading order|at least 3 different|Give different digits|at least 26 letters|key is digits 1 to n|Portax needs|Slidefair needs|is not in the King James|No book called|Write a passage/.test(e.message)) { refused++; pass++; refusedBy[d.id] = (refusedBy[d.id] || 0) + 1; if (!/runs out|too long|shorter than|needs at least \d|holds only the DPID|Standard Code 39 has only/.test(e.message) && JSON.stringify(k) === JSON.stringify(Object.fromEntries(d.keys.map(x => [x.id, x.def])))) (fails[d.id] = fails[d.id] || []).push('default key refused: ' + e.message); continue; } (fails[d.id] = fails[d.id] || []).push('enc threw ' + e.message + ' ' + JSON.stringify(k) + ' ' + m); continue; }
       shown = CC.groupOut(c, d, n, k).text;
       try { p = await d.dec(shown, k); } catch (e) { (fails[d.id] = fails[d.id] || []).push('dec threw ' + e.message); continue; }
       const e = expected(d, m, k);
