@@ -14,7 +14,8 @@ const { chromium } = require('playwright');
     const play = await p.$('#objhost [data-a=step]'); if (play) { for (let i = 0; i < 3; i++) await play.click(); }
     await p.click('#enc'); await p.waitForTimeout(id === 'aes' ? 1500 : 150);
     const out = await p.textContent('#out'), msg = await p.textContent('#msg');
-    if (id !== 'imagestego' && id !== 'pigpen' && id !== 'hash') { await p.click('#swap'); await p.click('#dec'); await p.waitForTimeout(id === 'aes' ? 1500 : 150); }
+    const isTool = await p.evaluate(id => CC.byId[id].kind === 'tool', id);
+    if (id !== 'imagestego' && id !== 'pigpen' && id !== 'hash' && !isTool) { await p.click('#swap'); await p.click('#dec'); await p.waitForTimeout(id === 'aes' ? 1500 : 150); }
     const back = await p.textContent('#out'), msg2 = await p.textContent('#msg');
     const e = errs.slice(before);
     if (e.length || /err/i.test(await p.innerHTML('#msg'))) bad.push(id + ': ' + e.join(' | ') + ' ' + msg + ' ' + msg2);

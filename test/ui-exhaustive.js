@@ -29,7 +29,7 @@ const { chromium } = require('playwright');
         if (!parts.slice(0, -1).every(x => [...x].length === +n) || [...parts[parts.length - 1]].length > +n) fail(id, 'groups of ' + n + ' not shown: "' + shown.slice(0, 40) + '"');
       }
       if (n !== '0' && !groupable && !note1) fail(id, 'groups ' + n + ' not applied and no explanation shown');
-      if (/^(pigpen|hash|heath|dh)$/.test(id)) continue;
+      if (/^(pigpen|hash|heath|dh)$/.test(id) || await p.evaluate(id => CC.byId[id].kind === 'tool', id)) continue;
       await p.click('#swap'); await p.click('#dec'); await p.waitForTimeout(id === 'aes' ? 900 : 40);
       const back = await p.textContent('#out'), note2 = await p.innerHTML('#msg');
       checks++;
@@ -41,7 +41,9 @@ const { chromium } = require('playwright');
         (id === 'ogham' && got === want.replace(/[0-9]/g, '').replace(/[JKVWXY]/g, c => ({ J: 'I', K: 'C', V: 'F', W: 'U', X: 'CS', Y: 'I' })[c])) ||
         (id === 'theban' && got === want.replace(/[0-9]/g, '').replace(/[JUW]/g, c => ({ J: 'I', U: 'V', W: 'VV' })[c])) ||
         (id === 'sigaba' && got === want.replace(/[0-9]/g, '').replace(/Z/g, 'X')) ||
-        (id === 'tapcode' && got === want.replace(/K/g, 'C')) || (/avgad|albam/.test(id) && got === want.replace(/ם/g, 'מ'));
+        (id === 'tapcode' && got === want.replace(/K/g, 'C')) || (/^(luhn|isbn|ausnumbers)$/.test(id) && got.includes(want)) ||
+        (id === 'dtmf' && got === want.replace(/[A-Z]/g, c => '22233344455566677778889999'[c.charCodeAt(0) - 65])) || (id === 'musical' && got === want.replace(/[^A-HS]/g, '')) ||
+        (id === 'avemaria' && got === want.replace(/J/g, 'I').replace(/V/g, 'U')) || (id === 'wheatstone' && got === want.replace(/(.)\1/g, (m, c) => c + (c === 'Q' ? 'X' : 'Q'))) || (/avgad|albam/.test(id) && got === want.replace(/ם/g, 'מ'));
       if (!ok) fail(id, 'groups ' + n + ': "' + sample + '" -> "' + shown.slice(0, 40) + '" -> "' + back.slice(0, 40) + '" ' + note2);
       if (/class="err"/.test(note2)) fail(id, 'error shown: ' + note2);
       if (errs.length > e0) fail(id, 'browser error: ' + errs.slice(e0).join(' | '));

@@ -18,7 +18,7 @@ function check(name, ok, info) { if (ok) pass++; else fail++; lines.push((ok ? '
       } catch (e) { check(d.id + ' vector', false, e.message); }
     }
     // round trip on the sample
-    if (['pigpen', 'imagestego', 'hash', 'heath', 'dh'].includes(d.id)) continue;
+    if (['pigpen', 'imagestego', 'hash', 'heath', 'dh'].includes(d.id) || d.kind === 'tool' || d.check) continue;
     try {
       const k = Object.assign({}, def);
       if (d.id === 'otp') k.key = CC.randLetters(200);
@@ -43,6 +43,7 @@ function check(name, ok, info) { if (ok) pass++; else fail++; lines.push((ok ? '
       else if (d.id === 'seriatedplayfair') ok = norm(p).replace(/X/g, '') === norm(want).replace(/J/g, 'I').replace(/X/g, '');
       else if (['keyphrase', 'tridigital'].includes(d.id)) ok = new RegExp('^' + String(p).replace(/[^A-Z\[\]]/g, '') + '$').test(norm(want));
       else if (d.id === 'kjvplan') ok = norm(p) === norm(want).replace(/X/g, 'KS');
+      else if (['luhn', 'isbn', 'ausnumbers'].includes(d.id)) ok = norm(p).includes(norm(want));
       else if (d.id === 'ean13') ok = norm(p).startsWith(norm(want)) && norm(p).length === 13;
       else if (d.id === 'typex') ok = norm(p) === norm(want.replace(/ /g, 'X'));
       else ok = norm(p) === norm(want);
