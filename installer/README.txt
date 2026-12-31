@@ -1,7 +1,7 @@
-Codes & Ciphers Studio 1.5.0 - by Larry Dalton
+Codes & Ciphers Studio 1.6.0 - by Larry Dalton
 
 The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography):
-148 of them, working, in 17 sections, from the Spartan scytale to Enigma, PURPLE and modern stream ciphers.
+200 of them, working, in 20 sections, from the Spartan scytale to Enigma, PURPLE and modern stream ciphers.
 - Working models: cipher wheel, Alberti disk, scytale, Enigma (I, M3, M4), Lorenz SZ42,
   Hagelin M-209, turning grille, semaphore, Chappe telegraph, Cooke & Wheatstone needles,
   signal flags, Morse lamp and key, punched tape and more
@@ -18,6 +18,13 @@ The most renowned codes, ciphers, secret messages and ways of hiding a message (
 - New in 1.5: 34 American Cryptogram Association cipher types (Quagmires, Phillips, Portax, Cadenus,
   Gromark, Morbit, Pollux and more) and secret writing with the King James Bible (verse references,
   a passage as the key, and a message hidden in a Bible reading plan)
+- New in 1.6: post-quantum ML-KEM (Kyber), SHA-3, bcrypt, PBKDF2, HMAC, authenticator codes (TOTP),
+  Blowfish, IDEA, Triple DES, elliptic-curve Diffie-Hellman, Shamir secret sharing, zero-knowledge proofs;
+  Enigma G, Railway, Swiss K and the Uhr, NEMA, KL-7, T52, Fialka, Kryha, Hagelin C-36/CX-52, M-138-A,
+  the Wheatstone cryptograph, and the Bombe and Colossus breaking Enigma and Lorenz; the Navajo code
+  talkers, Culper Ring, Lewis Carroll, musical cryptograms, Rosicrucian, Trithemius' Ave Maria, Verne;
+  check digits (Luhn, ISBN, TFN/ABN), Hamming, Gray code, Base32/58/85, DTMF, Q codes, number systems;
+  messages hidden in sound files, whitespace, acrostics, mimic text and microdots
 - Keeps itself running: a scheduled task starts the studio at sign-in and restarts it if it stops
 - Encipher and decipher everything from Caesar to AES; RSA key pairs; signatures
 - Codebreaker: letter counts, Caesar, Vigenere and substitution solvers, crib dragging
