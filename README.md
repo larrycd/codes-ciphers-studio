@@ -2,11 +2,11 @@
 
 **by Larry Dalton**
 
-The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography), 100 of them, each
-working and most with a model you can watch, arranged in 16 sections. They span three thousand years: the Spartan
+The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography), 148 of them, each
+working and most with a model you can watch, arranged in 17 sections. They span three thousand years: the Spartan
 scytale, Caesar and the Kama Sutra; the Renaissance ciphers of Alberti, della Porta and Vigenère; the Civil War disks and
 Jefferson's wheel; Enigma, Lorenz, PURPLE and SIGABA; the spy ciphers of the Cold War; and the stream ciphers in your
-phone, Wi-Fi and travel card. Everything runs on your own Windows computer at `http://localhost:8771/`; nothing you
+phone, Wi-Fi and travel card; and now bar ciphers, real barcodes and QR codes your phone can scan. Everything runs on your own Windows computer at `http://localhost:8771/`; nothing you
 type leaves the machine.
 
 ![Codes & Ciphers Studio](infographics/Codes-Ciphers-Studio-How-It-Works.png)
@@ -38,6 +38,51 @@ type leaves the machine.
 - **Alphabet wheels**: Braille, runes, Elvish (Tolkien's Tengwar), Pharaoh's hieroglyphs, Ogham and Theban
 - **Heath's deciphering dice**: Royal V. Heath's 1927 lightning-addition trick, with dice you can roll
 - **ADFGVX / ADFGX** (German Army, 1918) and the **Hill cipher** (1929) join sections 5 and 6
+
+## New in 1.5: the ACA cipher types and the King James Bible
+
+| | |
+|---|---|
+| ![Phillips](docs/images/phillips.png) | ![KJV verse-reference words](docs/images/kjvword.png) |
+
+- **34 American Cryptogram Association cipher types** not already in the studio, each following the ACA's own sheet and
+  reproducing its worked example wherever the sheet has a legible one (29 of the 34):
+  - Substitution: Condi, Key Phrase, Numbered Key, Grandpré, Monome-Dinome, Tridigital, Syllabary, Headlines
+  - Transposition: Bazeries, Cadenus, Redefence, Swagman (an Australian name), Nihilist transposition, Sequence transposition
+  - Fractionation: CM Bifid, Digrafid, Morbit, Pollux, Compressocrat
+  - Polygraphic: Seriated Playfair, Phillips, Phillips-RC, Portax, Slidefair, Tri-square
+  - Polyalphabetic: Quagmire I, II and IV, Progressive Key, Interrupted Key, Ragbaby, Gromark, Periodic Gromark, Nicodemus
+  - Each shows its key material (squares, slides, keyed alphabets) as you type the key
+- **Secret writing with the King James Bible** (the whole 1769 text, 31,102 verses):
+  - Verse-reference words (John 3:16 #2) and verse-reference letters (Gen 1:1 @4), picked at random each time, with the
+    verses shown and the word or letter highlighted
+  - A passage as the running key (agree only where to start, such as Psalm 23:1)
+  - A message hidden in an innocent daily Bible reading plan
+
+## New in 1.4: bars, barcodes and symbol alphabets
+
+| | |
+|---|---|
+| ![Bar cipher](docs/images/barcipher.png) | ![QR code built step by step](docs/images/qrcode.png) |
+| ![Symbol alphabet](docs/images/sigils.png) | ![The Dancing Men](docs/images/dancingmen.png) |
+
+- **Bar cipher**: a full bar alphabet made for the studio, 83 characters (capitals, small letters, digits, space and
+  punctuation), each five bars that always total nine units. A keyword deals the bars out again, which makes it a true
+  cipher. Draw it as letters with their bars, or as one strip with start, check and stop blocks
+- **Barcodes a phone can scan**: Code 39 (Standard and Full ASCII), Code 128 (switches to set C for runs of digits) and
+  EAN-13 (works out the check digit and hides the first digit in the bar pattern). Show any of them full-screen for a
+  phone, or save as PNG or SVG
+- **QR code, built step by step**: finder squares, timing lines, alignment squares, your message with Reed-Solomon error
+  correction, the zig-zag, all eight masks scored, and the format bits. Versions 1 to 10, levels L, M, Q and H
+- **Australia Post 4-state barcode**: the bars above the address on bulk mail, with the DPID, customer information and
+  Reed-Solomon over GF(64); it reproduces the three example barcodes on Australia Post's own sheet
+- **Symbol alphabet**: sky and nature symbols drawn for the studio, each starting with its letter (A anchor ... Z
+  zigzag), or design your own from 42 symbols; save a name as a card
+- **From fiction**: Poe's **Gold-Bug** (1843) and Conan Doyle's **Dancing Men** (1903)
+- **Typex** (Britain, 1937): five rotors, two of them stators, several notches per rotor, rotors that go in back to front
+  (its real wirings were never made public, so the wirings are examples)
+- **Famous page**: Legrand's parchment counted and decoded live, Holmes's casebook, the opening of the **Zimmermann
+  Telegram** and Bazeries's first break into the **Great Cipher of Louis XIV**
 
 ## New in 1.3: the hundred
 
@@ -75,7 +120,7 @@ type leaves the machine.
 |---|---|
 | 1 Communication codes | Signal flags, semaphore, Polybius square, tap code, Chappe, Cooke & Wheatstone, Morse, Baudot (1888 patent table), ITA2, ASCII/hex/Base64 |
 | 2 Caesar ciphers | Caesar, ROT13, ROT5, ROT18, ROT47, Avgad, Albam, affine |
-| 3 Substitution | Atbash, keyword, pigpen, symbol sets, homophonic, nulls, Kama Sutra cipher |
+| 3 Substitution | Atbash, keyword, pigpen, symbol sets, homophonic, nulls, Kama Sutra cipher, the Gold-Bug, the Dancing Men |
 | 4 Transposition | Scytale, rail fence, route, columnar, double columnar, Myszkowski, disrupted, trellis, Fleissner, crossword, AMSCO |
 | 5 Fractionation | Bifid, Trifid, ADFGVX / ADFGX, Fractionated Morse |
 | 6 Polygraphic | Playfair, Two-square, Four-square, Hill |
@@ -83,24 +128,27 @@ type leaves the machine.
 | 8 Enigma | Enigma I / M3 / M4 |
 | 9 Perfect ciphers | Vernam, one-time pad, Lorenz SZ40/42 |
 | 10 Codewords | One-time code, nomenclator |
-| 11 Book ciphers | Book word, book letter (Beale style), running key |
+| 11 Book ciphers | Book word, book letter (Beale style), running key, KJV verse-reference words and letters, KJV passage as the key |
 | 12 Computer cryptography | AES-256 (Web Crypto), RSA, SHA hashes and ECDSA signatures, Diffie-Hellman key exchange, DES, ElGamal |
 | 13 Steganography | Null ciphers, Bacon's cipher, Cardan grille, invisible text, messages hidden in pictures |
 | 14 Cipher wheels and devices | Mexican Army wheel, Janelle cipher, Enigma slide, Heath's dice, Braille, runes, Tengwar, hieroglyph, Ogham and Theban wheels, Confederate disk, Jefferson / M-94, Chaocipher, Solitaire |
-| 15 Spy ciphers and cipher machines (1.2) | Straddling checkerboard, VIC, SIGABA, PURPLE, Nihilist cipher, Hebern rotor machine |
+| 15 Spy ciphers and cipher machines (1.2) | Straddling checkerboard, VIC, SIGABA, PURPLE, Nihilist cipher, Hebern rotor machine, Typex |
 | 16 Stream ciphers in your pocket (1.2) | A5/1, RC4, Crypto-1, Salsa20, Trivium, ChaCha20 |
+| 17 Bars, barcodes and symbol alphabets (1.4) | Bar cipher, Code 39, Code 128, EAN-13, QR code, Australia Post 4-state, symbol alphabet |
 
 Plus a **Codebreaker** (letter counts, coincidence index, Caesar / Vigenère / substitution solvers, crib dragging)
 and **Famous cryptograms**: Beale cipher no. 2 decoded live with the Declaration of Independence, and the 1977
-RSA-129 "The Magic Words are Squeamish Ossifrage" message unlocked with the 1994 factors.
+RSA-129 "The Magic Words are Squeamish Ossifrage" message unlocked with the 1994 factors, and (1.4) Poe's Gold-Bug
+parchment, Holmes's Dancing Men, the Zimmermann Telegram and the Great Cipher.
 
 ## Checked, not just drawn
 
-Every one of the 100 codes and ciphers is tested: 265 engine checks (classic worked examples, standard published test
-messages and a round trip through every cipher), 31,088 round trips through every cipher, key option and group size, and
-944 checks in a real browser, all passing.
+Every one of the 148 codes and ciphers is tested: 382 engine checks (classic worked examples, standard published test
+messages and a round trip through every cipher), 51,932 round trips through every cipher, key option and group size, and
+1,378 checks in a real browser, all passing. In 1.4 every kind of barcode and QR code the studio draws (114 of them,
+including all ten QR versions at all four levels) was also read back by the zbar barcode reader, letter for letter.
 
-The Self-test page in the app runs 171 of these checks so you can watch them pass: classic worked examples (10
+The Self-test page in the app runs 240 of these checks so you can watch them pass: classic worked examples (10
 reproduced exactly; 2 differ for documented reasons), standard published test messages, the 1941 Operation Barbarossa Enigma message,
 Enigma's double step, round trips through every cipher, AES, RSA, signatures and picture hiding, and (new in 1.1)
 the published test messages for ADFGVX, Hill, Chaocipher and Solitaire, dCode's Mexican Army example and Heath's rule
