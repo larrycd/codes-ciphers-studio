@@ -1,7 +1,7 @@
-Codes & Ciphers Studio 1.3.1 - by Larry Dalton
+Codes & Ciphers Studio 1.5.0 - by Larry Dalton
 
 The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography):
-100 of them, working, in 16 sections, from the Spartan scytale to Enigma, PURPLE and modern stream ciphers.
+148 of them, working, in 17 sections, from the Spartan scytale to Enigma, PURPLE and modern stream ciphers.
 - Working models: cipher wheel, Alberti disk, scytale, Enigma (I, M3, M4), Lorenz SZ42,
   Hagelin M-209, turning grille, semaphore, Chappe telegraph, Cooke & Wheatstone needles,
   signal flags, Morse lamp and key, punched tape and more
@@ -12,6 +12,13 @@ The most renowned codes, ciphers, secret messages and ways of hiding a message (
   checkerboard, A5/1, RC4, Crypto-1, Salsa20, Trivium, the affine cipher and Diffie-Hellman key exchange
 - New in 1.3: DES (all 16 rounds shown), the Hebern rotor machine, ChaCha20, ElGamal, the Nihilist cipher,
   Porta, Gronsfeld, Quagmire III (Kryptos), AMSCO, Fractionated Morse and the Kama Sutra cipher
+- New in 1.4: the bar cipher (a full bar alphabet), barcodes a phone can scan (Code 39, Code 128,
+  EAN-13), the QR code built step by step, the Australia Post 4-state barcode, a symbol alphabet you can
+  design, Poe's Gold-Bug, Conan Doyle's Dancing Men, Typex, the Zimmermann Telegram and the Great Cipher
+- New in 1.5: 34 American Cryptogram Association cipher types (Quagmires, Phillips, Portax, Cadenus,
+  Gromark, Morbit, Pollux and more) and secret writing with the King James Bible (verse references,
+  a passage as the key, and a message hidden in a Bible reading plan)
+- Keeps itself running: a scheduled task starts the studio at sign-in and restarts it if it stops
 - Encipher and decipher everything from Caesar to AES; RSA key pairs; signatures
 - Codebreaker: letter counts, Caesar, Vigenere and substitution solvers, crib dragging
 - Famous cryptograms: Beale cipher no. 2 and the RSA-129 "Squeamish Ossifrage" message
