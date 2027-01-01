@@ -3,13 +3,35 @@
 **by Larry Dalton**
 
 The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography), 200 of them, each
-working and most with a model you can watch, arranged in 20 sections. They span three thousand years: the Spartan
+working and 193 with a model you can watch step by step, arranged in 20 sections. They span three thousand years: the Spartan
 scytale, Caesar and the Kama Sutra; the Renaissance ciphers of Alberti, della Porta and Vigenère; the Civil War disks and
 Jefferson's wheel; Enigma, Lorenz, PURPLE and SIGABA; the spy ciphers of the Cold War; and the stream ciphers in your
 phone, Wi-Fi and travel card; and now bar ciphers, real barcodes and QR codes your phone can scan. Everything runs on your own Windows computer at `http://localhost:8771/`; nothing you
 type leaves the machine.
 
 ![Codes & Ciphers Studio](infographics/Codes-Ciphers-Studio-How-It-Works.png)
+
+## New in 1.7: movement for 102 more ciphers
+
+193 of the 200 now move. Every one of the 102 new step players is worked out by running the studio's own cipher, so what
+you watch is exactly what the cipher does:
+
+- **Letter by letter** for substitution, polyalphabetic and code ciphers (the key table lights up as each letter is used);
+  pairs for the Playfair family, whole periods for the Bifid family
+- **Rotor and strip machines** (Enigma G/K, the Uhr, KL-7, NEMA, Fialka, T52, Kryha, Hagelin C-36, M-138-A, Wheatstone):
+  a key is pressed and a lamp lights
+- **Transpositions** (Cadenus, Redefence, Swagman, Nihilist, Sequence, Saknussemm): each letter is followed to its new place
+- **Modern cryptography**: Blowfish and IDEA round by round, Triple DES in three passes, AES-GCM counter blocks, RSA's
+  square-and-multiply, PBKDF2 and bcrypt rounds, hashes and HMAC changing as the message grows, a live TOTP clock,
+  Shamir's curve, elliptic-curve Diffie-Hellman on a small curve, the zero-knowledge and ML-KEM exchanges
+- **Data codes**: Hamming parity, Manchester waveforms, Base32/58/85 regrouping, Luhn, ISBN, TFN and ABN checks digit by
+  digit, Soundex rule by rule, Code 39, Code 128 and EAN-13 read bar by bar
+- **Hidden messages**: zero-width bits, whitespace, Bacon's capitals, picture and sound-file low bits, a microdot magnified
+- **The Bombe** turning through its 17,576 positions to the stops, and **Colossus** finding the best chi settings
+- The cipher list stays where you scrolled it when you pick a cipher or press Encipher
+
+The seven without movement are lookups or plain text (null characters, spelling alphabets, brevity codes, Navajo words,
+Headlines, mimic text and the Bible reading plan).
 
 ## Working models
 
