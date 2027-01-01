@@ -23,7 +23,7 @@ nav.main button { display:block; width:100%; text-align:left; background:transpa
 nav.main button.on { color:#fff; background:#26240f; border-color:#5f5418; }
 .view { display:none; padding:14px 16px; } .view.on { display:block; }
 .lib { display:grid; grid-template-columns:270px 1fr; gap:14px; align-items:start; max-width:1500px; }
-.list { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; max-height:calc(100vh - 100px); overflow:auto; position:sticky; top:10px; }
+.list { overflow-anchor:none; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px; max-height:calc(100vh - 100px); overflow:auto; position:sticky; top:10px; }
 .list input { margin-bottom:6px; }
 .list .ch { color:var(--acc2); font-size:11px; text-transform:uppercase; letter-spacing:1px; margin:10px 6px 4px; }
 .list button { display:flex; gap:6px; align-items:center; width:100%; text-align:left; background:transparent; color:var(--text); border:0; border-radius:6px; padding:5px 8px; cursor:pointer; font-size:13px; }
@@ -48,6 +48,22 @@ button.p { background:var(--acc); border-color:var(--acc); color:#111; font-weig
 .err { color:var(--bad); }
 .obj { background:#0b0f0f; border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:10px; overflow:auto; }
 .obj svg { display:block; margin:0 auto; max-width:100%; height:auto; user-select:none; }
+.mvstage { margin-top:8px; min-height:60px; }
+.mvrow { display:flex; gap:8px; align-items:flex-start; margin:3px 0; } .mvl { color:var(--dim); font-size:12px; min-width:64px; text-align:right; padding-top:3px; }
+.mvs { display:flex; flex-wrap:wrap; gap:2px; font:15px Consolas,monospace; }
+.mvc { display:inline-block; min-width:14px; padding:1px 2px; text-align:center; border-radius:3px; color:#cdd5d2; transition:background .25s,color .25s; }
+.mvc.done { color:#8fa39d; } .mvc.later { color:#4d5957; } .mvc.gone { color:#3a4442; text-decoration:line-through; }
+.mvc.now { background:#5a4a12; color:#ffd75e; font-weight:bold; } .mvc.new { background:#173d2e; color:#7fe0b4; font-weight:bold; }
+.mvarrow { color:#c9a227; margin-left:72px; line-height:1; }
+.mvbox { background:#111617; border:1px solid #2c3638; border-radius:8px; padding:8px 10px; margin:8px 0; } .mvt { color:var(--acc2); font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.mvkv { width:auto; font:13px Consolas,monospace; } .mvkv td { padding:1px 8px; border:0; vertical-align:top; } .mvkv td:first-child { color:var(--dim); text-align:right; }
+.mvtbl { margin-top:6px; overflow:auto; }
+td.mvg { background:#5a4a12 !important; color:#ffd75e !important; font-weight:bold; } td.mvr { background:#173d2e !important; color:#7fe0b4 !important; font-weight:bold; }
+.mvlamps { display:flex; gap:14px; justify-content:center; margin:8px 0; flex-wrap:wrap; } .mvlamp { text-align:center; font:13px Consolas,monospace; }
+.mvlamp span { display:inline-block; width:20px; height:20px; line-height:20px; margin:2px; border-radius:50%; background:#1b2122; color:#5d6a67; border:1px solid #2c3638; transition:all .2s; }
+.mvlamp span.mvr { background:#ffe58a; color:#2b2200; box-shadow:0 0 10px #ffd75e; } .mvlamp span.mvg { background:#5a4a12; color:#ffd75e; border-color:#c9a227; }
+.mvbits { font:14px Consolas,monospace; letter-spacing:1px; } .mvbits b { color:#ffd75e; } .mvbits i { color:#7fe0b4; font-style:normal; }
+.mvbar { height:14px; background:#173d2e; border-radius:3px; transition:width .4s; } .mvbar.g { background:#5a4a12; }
 .obj .ctl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center; margin-top:8px; }
 .step { font:14px Consolas, monospace; color:var(--hi); text-align:center; min-height:22px; margin-top:6px; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
@@ -127,6 +143,8 @@ th { color:var(--dim); font-weight:600; font-size:11px; text-transform:uppercase
 <script src="js/objects5.js"></script>
 <script src="js/objects6.js"></script>
 <script src="js/objects7.js"></script>
+<script src="js/moves.js"></script>
+<script src="js/moves2.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>
