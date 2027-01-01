@@ -18,7 +18,7 @@ CC.ui.player = function (host, opts) {
   host.appendChild(bar); host.appendChild(line);
   var i = -1, timer = null, sp = bar.querySelector('input');
   function n() { return opts.count(); }
-  function go(k) { if (!n()) { opts.show(-1); line.innerHTML = k >= 0 ? 'Nothing to play: the message box has nothing this model can show. Type a message (or use Decipher first).' : ''; i = -1; return; } i = Math.max(-1, Math.min(n() - 1, k)); var txt = opts.show(i) || ''; line.innerHTML = txt && i >= 0 && !/^letter \d/.test(txt) ? 'step ' + (i + 1) + ' of ' + n() + ': ' + txt : txt; }
+  function go(k) { if (!n()) { if (opts.busy && opts.busy()) { line.innerHTML = 'Working it out&hellip;'; return; } opts.show(-1); line.innerHTML = k >= 0 ? 'Nothing to play: the message box has nothing this model can show. Type a message (or use Decipher first).' : ''; i = -1; return; } i = Math.max(-1, Math.min(n() - 1, k)); var txt = opts.show(i) || ''; line.innerHTML = txt && i >= 0 && !/^letter \d/.test(txt) ? 'step ' + (i + 1) + ' of ' + n() + ': ' + txt : txt; }
   function stop() { clearInterval(timer); timer = null; bar.querySelector('[data-a=play]').innerHTML = '&#9654; Play'; }
   bar.onclick = function (e) {
     var a = e.target.dataset.a; if (!a) return;

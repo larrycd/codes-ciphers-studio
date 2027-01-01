@@ -32,6 +32,7 @@ CC.ready = ready;
 /* ---------- cipher list ---------- */
 var list = $('#list'), cur = null;
 function buildList(filter) {
+  var keep = list.scrollTop;
   list.querySelectorAll('.ch, button').forEach(function (n) { n.remove(); });
   var f = (filter || '').toLowerCase();
   Object.keys(CC.chapters).forEach(function (ch) {
@@ -45,7 +46,10 @@ function buildList(filter) {
       b.onclick = function () { open(d.id); }; list.appendChild(b);
     });
   });
+  list.scrollTop = f ? 0 : keep;
 }
+/* mark the open cipher without rebuilding the list, so the list stays where it was scrolled */
+function markList() { list.querySelectorAll('button[data-id]').forEach(function (b) { b.classList.toggle('on', !!cur && b.dataset.id === cur.def.id); }); }
 $('#find').oninput = function () { buildList(this.value); };
 
 /* ---------- one cipher's workbench ---------- */
@@ -76,7 +80,7 @@ function open(id) {
     '<h3>Result</h3><div class="out" id="out"></div><div id="msg" class="hint"></div>' +
     '<div id="vec"></div></section>';
   cur = { def: d, vals: vals, last: '' };
-  buildList($('#find').value);
+  if (list.querySelector('button[data-id]')) markList(); else buildList($('#find').value);
   var api = {
     def: d,
     keys: function () { var o = {}; d.keys.forEach(function (k) { var el = $('#k_' + k.id); o[k.id] = el ? el.value : k.def; }); return o; },
@@ -84,6 +88,7 @@ function open(id) {
     input: function () { return $('#inp').value; },
     setInput: function (v) { $('#inp').value = v; vals.__input = v; refresh(); },
     output: function () { return cur.last; },
+    dir: function () { return cur.dir || 'enc'; },
     setOutput: function (v, note) {
       cur.last = v; var g = cur.dir === 'dec' ? { text: v, note: groupSize && v ? 'Deciphered text is not put into groups.' : '' } : CC.groupOut(v, d, groupSize, api.keys());
       cur.shown = g.text; $('#out').textContent = cur.shown; $('#msg').textContent = note || g.note || ''; },
@@ -93,7 +98,10 @@ function open(id) {
   var host = $('#objhost'), maker = CC.OBJ[d.object];
   if (maker) { try { cur.obj = maker(host, api) || {}; } catch (e) { host.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; cur.obj = {}; } }
   else { host.style.display = 'none'; cur.obj = {}; }
-  function refresh() { if (cur.obj && cur.obj.refresh) try { cur.obj.refresh(); } catch (e) { console.error(e); } }
+  /* hold the page still while the working object redraws, so nothing jumps */
+  function hold(fn) { var y = window.scrollY, ls = list.scrollTop, h = host.offsetHeight; host.style.minHeight = h + 'px'; try { fn(); } finally { window.scrollTo(window.scrollX, y); list.scrollTop = ls; requestAnimationFrame(function () { host.style.minHeight = ''; window.scrollTo(window.scrollX, y); }); } }
+  cur.hold = hold;
+  function refresh() { if (cur.obj && cur.obj.refresh) hold(function () { try { cur.obj.refresh(); } catch (e) { console.error(e); } }); }
   cur.refresh = refresh;
   d.keys.forEach(function (k) { var el = $('#k_' + k.id); el.oninput = el.onchange = function () { vals[k.id] = el.value; refresh(); }; });
   $('#inp').oninput = function () { vals.__input = this.value; refresh(); };
@@ -105,8 +113,8 @@ function open(id) {
   $('#copy').onclick = function () { navigator.clipboard.writeText(cur.shown || cur.last || '').then(function () { $('#msg').textContent = 'Copied.'; }); };
   showVectors(d);
   refresh();
-  window.scrollTo(0, 0);
-  location.hash = id;
+  var wt = w.getBoundingClientRect().top; if (wt < 0) window.scrollBy(0, wt - 10);
+  try { history.replaceState(null, '', '#' + id); } catch (e) { }
 }
 CC.open = open;
 async function run(dir) {
@@ -117,7 +125,7 @@ async function run(dir) {
     d.lastNote = '';
     var r = await d[dir](api.input(), api.keys());
     api.setOutput(r, d.lastNote || (d.random && dir === 'enc' ? 'This cipher makes random choices, so enciphering again gives a different (equally valid) result.' : ''));
-    if (cur.obj && cur.obj.ran) cur.obj.ran(dir, r);
+    if (cur.obj && cur.obj.ran) cur.hold(function () { cur.obj.ran(dir, r); });
   } catch (e) { api.setOutput(''); $('#msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
 }
 function showVectors(d) {
@@ -289,6 +297,7 @@ async function runSelfTest() {
   var jm = 'We hold these truths to be self evident that all men are created equal', jk = { key: 'MONTICELLO', row: 11 }, jc = CC.byId.jefferson.enc(jm, jk);
   add('Jefferson wheel: the readable row is found without being told', CC.byId.jefferson.dec(jc, { key: 'MONTICELLO', row: 0 }) === CC.letters(jm));
   add('Mexican Army and Janelle wheels: random numbers read back', CC.byId.mexican.dec(CC.byId.mexican.enc('Viva Mexico', { key: 'SOL' + 'O' }), { key: 'SOLO' }) === 'VIVAMEXICO' && CC.byId.janelle.dec(CC.byId.janelle.enc('Room 12@noon', { key: '145 88 67 30' }), { key: '145 88 67 30' }) === 'ROOM 12@NOON');
+  if (CC.moveCheck) { var mc = await CC.moveCheck(); add('Movement (1.7): all ' + Object.keys(CC.MOVES).length + ' stepped ciphers make their steps from their own example', !mc.bad.length, mc.bad.join(', ')); }
   (CC.extraChecks || []).forEach(function (c) { var ok = false; try { ok = c.fn(); } catch (e) { } add(c.name, ok); });
   add('PURPLE: the 14-part message, part 1, deciphers as published', (function () { var P = CC.purple14; if (!P) return false; var g = CC.byId.purple.dec(P.ct, P.key); return g === P.pt; })());
   add('Codebreaker: finds a Caesar shift', CC.solveCaesar(CC.shift('it was the best of times it was the worst of times', 11))[0].shift === 11);
@@ -313,6 +322,7 @@ function buildAbout() {
     '<li>Section 14 (version 1.1): ADFGVX, Hill, Chaocipher and Solitaire are checked against their published test examples, and the Mexican Army wheel against dCode\'s example. The Janelle cipher, the Enigma slide and Heath\'s dice are wooden products by Creative Crafthouse: the Janelle rings follow the maker\'s description (40 characters, four rings of 40, 2,560,000 settings); the maker does not publish how the slide is used, so its method here is the studio\'s reading of the rows; Heath\'s dice follow his 1927 rule with face numbers made for the studio.</li>' +
     '<li>The letter tables on the rune, Tengwar, hieroglyph, Ogham and Theban wheels give each English letter one sign, as cipher wheels do. Real runes, Tengwar and hieroglyphs were written by sound, so these are ciphers in those scripts, not translations into them. Jefferson\'s own disk alphabets are lost; the cylinder uses the US Army M-94\'s 25 disks.</li>' +
     '<li>Version 1.2: PURPLE uses the wiring published in "PURPLE Revealed" (2003) and deciphers part 1 of the 7 December 1941 message exactly. A5/1 reproduces the 1999 reference implementation\'s test frame; Salsa20 and Trivium reproduce eSTREAM test vectors; RC4, the straddling checkerboard, affine and Diffie-Hellman reproduce Wikipedia\'s examples; Crypto-1 agrees with the Proxmark3 crapto1 library. The VIC key derivation reproduces the published example line by line (A to S); no complete published VIC message with all its keys was available, and the triangular second transposition follows the general description, so whole VIC messages are checked by round trips. SIGABA follows the published mechanism, but its real rotor wirings were never made public, so its wirings are examples made for the studio.</li>' +
+    '<li>Version 1.7: 102 more ciphers move. Each step player is worked out by running the studio\'s own cipher on longer and longer beginnings of the message (a step ends wherever the result so far is the start of the whole result), or, for transpositions, by enciphering marked test messages to find where each letter goes; the Self-test checks every one against its example. Where a picture explains an idea with small numbers (Shamir\'s curve, elliptic-curve Diffie-Hellman, the picture-hiding strip), it says so; the real results use the full-size method.</li>' +
     '<li>Version 1.6: ML-KEM (FIPS 203) is checked byte for byte against kyber-py at all three sizes; SHA-3, HMAC, PBKDF2, bcrypt, TOTP, Blowfish and IDEA reproduce their published test vectors, and 3DES and P-256 agree with PyCryptodome and Node. The Enigma G, Railway and Swiss K wirings are the published ones. Where a machine\'s real wiring or pin settings are secret or unknown (KL-7, NEMA, Fialka, T52, Hagelin C-36/CX-52, Kryha, M-138-A, the Uhr), the studio says so and uses its own example settings. The Navajo words are from the declassified 1945 dictionary; the Culper numbers are those that survive in Tallmadge\'s letters.</li>' +
     '<li>Version 1.5: the 34 American Cryptogram Association cipher types added here follow the ACA\'s own sheets, and wherever a sheet has a legible worked example the studio reproduces it exactly (29 of them; see Self-test). Where a sheet\'s example is garbled or missing (Tri-square, Syllabary, Headlines, Nihilist transposition, Phillips-RC), the studio follows the written rules and checks itself by round trips; its Phillips-RC agrees with the sheet\'s square-by-square working, which differs in two letters from the sheet\'s own summary line. Headlines is simplified to one keyword. The King James text is the 1769 Oxford text (public domain), all 31,102 verses; no verse or word in it begins with X, so the letter ciphers write X as KS.</li>' +
     '<li>Version 1.4: every barcode and QR code the studio draws was read back by the zbar barcode reader when 1.4 was built (114 codes, including all ten QR versions at all four levels, chosen masks and full capacity); the Code 39 and Code 128 tables are the published ones, and Code 128 reproduces dCode\'s DCODE example. The Australia Post barcode reproduces all three example barcodes on Australia Post\'s recognised-barcode sheet (2012), Reed-Solomon bars included. The Gold-Bug key is Legrand\'s from the story (it decodes the whole parchment); the marks for J K Q W X Z are the studio\'s. The Dancing Men figures and the bar alphabet are the studio\'s own designs. Typex\'s real wirings have never been made public, so its rotors and reflector are examples; the mechanism follows Kelly, Stamp and Low (Cryptologia, 2014). The Zodiac messages are described but not reproduced.</li>' +
