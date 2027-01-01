@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Port = 8771
-$Version = '1.6.0'
+$Version = '1.7.0'
 $ResultFile = Join-Path $env:TEMP 'CodesCiphersStudio-install-result.txt'
 if (-not $Source) { $Source = Join-Path $PSScriptRoot 'payload' }
 $App = Join-Path $env:LOCALAPPDATA 'CodesCiphersStudio'
@@ -133,7 +133,7 @@ Write-Host "Codes & Ciphers Studio $Version installer - by Larry Dalton" -Foregr
 Write-Host ''
 try {
     if ($PSVersionTable.PSVersion.Major -lt 5) { throw 'Windows PowerShell 5.1 or later is required.' }
-    $files = @('server.ps1', 'app\index.html', 'app\icon.svg', 'app\js\core.js', 'app\js\trans.js', 'app\js\poly.js', 'app\js\misc.js', 'app\js\devices.js', 'app\js\devices2.js', 'app\js\devices3.js', 'app\js\objects.js', 'app\js\objects2.js', 'app\js\objects3.js', 'app\js\objects4.js', 'app\js\objects5.js', 'app\js\ui.js', 'app\data\beale.json', 'app\data\quadgrams.json', 'app\data\purple14.json',
+    $files = @('server.ps1', 'app\index.html', 'app\icon.svg', 'app\js\core.js', 'app\js\trans.js', 'app\js\poly.js', 'app\js\misc.js', 'app\js\devices.js', 'app\js\devices2.js', 'app\js\devices3.js', 'app\js\objects.js', 'app\js\objects2.js', 'app\js\objects3.js', 'app\js\objects4.js', 'app\js\objects5.js', 'app\js\moves.js', 'app\js\moves2.js', 'app\js\ui.js', 'app\data\beale.json', 'app\data\quadgrams.json', 'app\data\purple14.json',
         'app\fonts\CCRunic.ttf', 'app\fonts\CCOgham.ttf', 'app\fonts\CCHiero.ttf', 'app\fonts\CCTengwar.otf', 'app\fonts\CCTheban.otf',
         'app\licenses\AlcarinTengwar-OFL.txt', 'app\licenses\NewGardiner-OFL.txt', 'app\licenses\NotoSansOgham-OFL.txt', 'app\licenses\NotoSansRunic-OFL.txt', 'app\licenses\Theban-public-domain.txt')
     foreach ($f in $files) {
