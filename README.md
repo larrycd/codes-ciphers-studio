@@ -29,6 +29,7 @@ you watch is exactly what the cipher does:
 - **Hidden messages**: zero-width bits, whitespace, Bacon's capitals, picture and sound-file low bits, a microdot magnified
 - **The Bombe** turning through its 17,576 positions to the stops, and **Colossus** finding the best chi settings
 - The cipher list stays where you scrolled it when you pick a cipher or press Encipher
+- 1.7.1: Play runs to the end on the first press; touch-tone dialling plays the whole message, letters and all, and each step sounds its key
 
 The seven without movement are lookups or plain text (null characters, spelling alphabets, brevity codes, Navajo words,
 Headlines, mimic text and the Bible reading plan).
