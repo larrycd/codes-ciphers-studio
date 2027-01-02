@@ -1,4 +1,4 @@
-Codes & Ciphers Studio 1.7.0 - by Larry Dalton
+Codes & Ciphers Studio 1.7.1 - by Larry Dalton
 
 The most renowned codes, ciphers, secret messages and ways of hiding a message (steganography):
 200 of them, working, in 20 sections, from the Spartan scytale to Enigma, PURPLE and modern stream ciphers.
@@ -29,6 +29,8 @@ The most renowned codes, ciphers, secret messages and ways of hiding a message (
   rotor machines light their lamps, transpositions move each letter to its new place, block ciphers
   show their rounds, hashes change as you type, check digits add up digit by digit, barcodes are read
   bar by bar, and the Bombe's drums turn; the cipher list no longer jumps when you pick a cipher
+- 1.7.1: Play now runs every step player to the end on the first press; touch-tone dialling plays the
+  whole message (letters dialled as on a phone keypad, spaces as pauses) and the step player sounds each key
 - Keeps itself running: a scheduled task starts the studio at sign-in and restarts it if it stops
 - Encipher and decipher everything from Caesar to AES; RSA key pairs; signatures
 - Codebreaker: letter counts, Caesar, Vigenere and substitution solvers, crib dragging
