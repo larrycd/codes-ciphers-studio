@@ -11,6 +11,17 @@ var actx = null; function ac() { if (!actx) { var A = window.AudioContext || win
 function tone(freqs, t0, dur, vol) { var a = ac(); if (!a) return; freqs.forEach(function (f) { var o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0, a.currentTime + t0); g.gain.linearRampToValueAtTime(vol || 0.15, a.currentTime + t0 + 0.01); g.gain.setValueAtTime(vol || 0.15, a.currentTime + t0 + dur - 0.02); g.gain.linearRampToValueAtTime(0, a.currentTime + t0 + dur); o.connect(g); g.connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.02); }); }
 
 /* ---------- DTMF keypad ---------- */
+/* the keys a message dials: letters by the phone keypad (or left out), digits, * and #; a space is a pause.
+   A message that is already tone pairs (697+1209 ...) is dialled as those keys. */
+CC.dtmfKeys = function (text, letters) {
+  var t = String(text || ''), pairs = t.match(/\d{3,4}\s*\+\s*\d{3,4}/g);
+  if (pairs && pairs.length) return pairs.map(function (p) { var f = p.split('+').map(Number), r = CC.DTMF_ROWS.indexOf(f[0]), c = CC.DTMF_COLS.indexOf(f[1]); return r >= 0 && c >= 0 ? CC.DTMF_KEYS[r][c] : ''; }).filter(Boolean);
+  var o = []; t.toUpperCase().split('').forEach(function (c) { if (/[A-Z]/.test(c)) { if (letters === 'drop') return; o.push(String(CC.PHONE_LETTERS[c])); } else if (/[0-9*#]/.test(c)) o.push(c); else if (/\s/.test(c) && o.length && o[o.length - 1] !== ' ') o.push(' '); });
+  return o;
+};
+/* sound one key now and light it on the keypad */
+CC.dtmfPress = function (c, root) { var f = CC.dtmfOf(c); if (!f) return; var a = ac(); if (a && a.state === 'suspended') a.resume(); tone(f, 0.02, 0.2);
+  var b = (root || document).querySelector('[data-k="' + c + '"]'); if (b) { b.classList.add('p'); setTimeout(function () { b.classList.remove('p'); }, 220); } };
 OBJ.dtmf = function (host, api) {
   var box = CC.ui.mk(host, '');
   function draw() {
@@ -18,8 +29,16 @@ OBJ.dtmf = function (host, api) {
     CC.DTMF_KEYS.forEach(function (row, r) { h += '<div class="hint" style="align-self:center;text-align:right">' + CC.DTMF_ROWS[r] + ' Hz</div>'; row.split('').forEach(function (c) { h += '<button class="b" data-k="' + c + '" style="height:46px;font-size:20px">' + c + '</button>'; }); });
     box.innerHTML = h + '</div><div style="text-align:center;margin-top:8px"><button class="b p" data-play="1">&#9654; Dial the message</button></div>' + hint('Each key sounds two tones at once: one for its row, one for its column. Press keys to hear them.');
   }
-  box.onclick = function (e) { var k = e.target.dataset.k; if (k) tone(CC.dtmfOf(k), 0, 0.25); if (e.target.dataset.play) { var t = 0; String(api.input()).toUpperCase().split('').forEach(function (c) { var f = CC.dtmfOf(c); if (f) { tone(f, t, 0.18); t += 0.28; } }); } };
-  return { refresh: draw };
+  var timers = [];
+  function stopDial() { timers.forEach(clearTimeout); timers = []; box.querySelectorAll('[data-k]').forEach(function (b) { b.classList.remove('p'); }); }
+  box.onclick = function (e) {
+    var k = e.target.dataset.k; if (k) { CC.dtmfPress(k, box); return; }
+    if (e.target.dataset.play) { stopDial(); var a = ac(); if (a && a.state === 'suspended') a.resume();
+      var seq = CC.dtmfKeys(api.input(), api.keys().letters), t = 150;
+      seq.forEach(function (c) { if (c === ' ') { t += 450; return; } timers.push(setTimeout(function () { CC.dtmfPress(c, box); }, t)); t += 280; });
+      timers.push(setTimeout(stopDial, t + 200)); }
+  };
+  return { refresh: function () { stopDial(); draw(); }, stop: stopDial };
 };
 
 /* ---------- numerals drawn ---------- */

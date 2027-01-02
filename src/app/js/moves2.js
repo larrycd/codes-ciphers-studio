@@ -15,6 +15,8 @@ var keysOf = function (d) { var o = {}; d.keys.forEach(function (k) { o[k.id] = 
 CC.MOVES.bazeries.say = function () { return '(each group is reversed, then every letter swapped in the keyed square)'; };
 ['cmbifid', 'digrafid', 'seriatedplayfair', 'portax', 'nicodemus'].forEach(function (id) { CC.MOVES[id].say = function () { return '(a whole period is worked at once: its letters are mixed together)'; }; });
 ['kjvword', 'bookword', 'onetimecode', 'nomenclator', 'culper', 'avemaria'].forEach(function (id) { CC.MOVES[id].words = true; });
+CC.MOVES.dtmf.after = function (inTxt) { var host = document.querySelector('#objhost'); CC.dtmfKeys(inTxt, (document.querySelector('#k_letters') || {}).value).forEach(function (c) { if (c !== ' ') CC.dtmfPress(c, host); }); };
+CC.MOVES.dtmf.intro = 'Press Play to dial the message key by key: each key sounds its two tones and lights up.';
 CC.MOVES.otp.intro = 'Make a pad first (the button in the picture above), then press Play to watch each letter meet its pad letter.';
 
 /* ===== rotor and strip machines: a key is pressed and a lamp lights ===== */

@@ -3,7 +3,7 @@
 (function (G) {
 'use strict';
 var CC = G.CC = G.CC || {};
-CC.version = '1.7.0';
+CC.version = '1.7.1';
 CC.list = [];
 CC.byId = {};
 CC.chapters = {

@@ -73,7 +73,7 @@ function traceFrames(api, cfg) {
     if (cfg.lamp) h += H.lamp(inTxt.toUpperCase(), outTxt.toUpperCase());
     if (cfg.extra) h += cfg.extra(inTxt, outTxt, n, keys, T, s) || '';
     if (tbl && !cfg.noTable) h += '<div class="mvtbl">' + tbl + '</div>';
-    frames.push({ html: h, gold: letters(inTxt), green: letters(outTxt), note: esc(inTxt.replace(/\n/g, ' ').trim() || '(space)') + ' &rarr; ' + esc(outTxt.replace(/\n/g, ' ').trim() || '(nothing yet)') + (cfg.say ? ' ' + cfg.say(inTxt, outTxt, n, keys) : '') });
+    frames.push({ html: h, gold: letters(inTxt), green: letters(outTxt), after: cfg.after ? (function (a, b) { return function (st) { cfg.after(a, b, st); }; })(inTxt, outTxt) : null, note: esc(inTxt.replace(/\n/g, ' ').trim() || '(space)') + ' &rarr; ' + esc(outTxt.replace(/\n/g, ' ').trim() || '(nothing yet)') + (cfg.say ? ' ' + cfg.say(inTxt, outTxt, n, keys) : '') });
   });
   if (T.cut) frames.forEach(function (f) { f.html = '<div class="hint">Animating the first ' + LIMIT + ' characters.</div>' + f.html; });
   return frames;
@@ -118,7 +118,7 @@ OBJ.steps = function (host, api) {
     if (frames || busy || !armed) return; err = ''; busy = true; var my = ++gen;
     stage.innerHTML = '<div class="hint" style="text-align:center">Working it out&hellip;</div>';
     Promise.resolve(CC.ready).then(function () { return (cfg.frames || (cfg.perm ? permFrames : traceFrames))(api, cfg); })
-      .then(function (f) { if (my !== gen) return; frames = f || []; busy = false; if (!frames.length) { err = err || 'Nothing to show: type a message first.'; intro(); pl.line.innerHTML = ''; return; } pl.go(0); if (want === 'play') pl.bar.querySelector('[data-a=play]').click(); },
+      .then(function (f) { if (my !== gen) return; frames = f || []; busy = false; if (!frames.length) { err = err || 'Nothing to show: type a message first.'; intro(); pl.line.innerHTML = ''; return; } pl.go(0); var pb = pl.bar.querySelector('[data-a=play]'); if (want === 'play' && !/Pause/.test(pb.textContent)) pb.click(); },
             function (e) { if (my !== gen) return; busy = false; frames = []; err = e.message; intro(); pl.line.innerHTML = ''; });
   }
   var pl = CC.ui.player(host, {
